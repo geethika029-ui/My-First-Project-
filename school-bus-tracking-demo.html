@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>School Bus Tracking Management System – Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#EEF1F4;--card:#fff;--ink:#1B1F24;--mut:#5C6670;--line:#D8DEE4;--y:#F5B800;--yk:#3A2A00;--g:#1F7A4D;--r:#C62F2F;--as:#262B31;--land:#E4EBE1;--water:#BFD9E8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#15181C;--card:#1F242A;--ink:#EDEFF1;--mut:#9AA5B0;--line:#323A42;--land:#232B26;--water:#1F3442;--as:#0E1114}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+header{background:var(--as);color:#fff;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 20px}
+.brand b{font-size:20px;font-weight:800;color:var(--y)}.brand span{display:block;font-size:12px;opacity:.7}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}nav button,.btn{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px}
+nav button{background:transparent;color:#fff;font-weight:600}nav button.on{background:var(--y);color:var(--yk)}
+.who{font-size:13px;opacity:.85}.stripe{height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 28px,var(--as) 28px 44px)}
+main{max-width:1180px;margin:0 auto;padding:20px}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:14px 0 6px}
+.grid{display:grid;grid-template-columns:3fr 2fr;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid,.two,.three{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;min-width:0}
+.btn{background:var(--as);color:#fff;font-weight:600}.btn.y{background:var(--y);color:var(--yk)}.btn.r{background:var(--r)}.btn.g{background:var(--g)}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.s{padding:5px 10px;font-size:13px}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--line);font-size:12px;font-weight:600}.pill.on{background:var(--y);color:var(--yk)}.pill.ok{background:var(--g);color:#fff}.pill.bad{background:var(--r);color:#fff}
+.map{width:100%;height:auto;border-radius:8px;display:block}.road{fill:none;stroke:var(--as);stroke-width:9;stroke-linecap:round}.road.l{stroke:#8A939B;stroke-width:6}.dash{fill:none;stroke:var(--y);stroke-width:1.5;stroke-dasharray:6 6}
+.map text{font:600 11px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3}.lost .bus{opacity:.45}
+.warn{color:var(--r);font-weight:600;margin:8px 0 0;min-height:1em}
+.note{padding:8px 10px;border-left:4px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}.note.near,.note.arr{border-color:var(--y)}.note.ok{border-color:var(--g)}.note.sos{border-color:var(--r);background:color-mix(in srgb,var(--r) 14%,var(--card))}.note small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}.tw{overflow-x:auto}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-bottom:20px}@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.bar{height:20px;background:var(--y);border-radius:4px}.layer{background:var(--as);color:#fff;border-radius:8px;padding:10px 14px}.layer b{color:var(--y)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--as);color:#fff;padding:10px 16px;border-radius:10px;max-width:90%;opacity:0;transition:opacity .2s;pointer-events:none;border-left:5px solid var(--y)}#toast.on{opacity:1}#toast.sos{border-color:var(--r)}
+footer{text-align:center;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="p0"/><path id="p1"/><path id="p2"/></svg>
+<header><div class="brand"><b>BusTrack</b><span>School Bus Tracking Management System</span></div><nav id="nav"></nav><span class="who" id="who"></span></header><div class="stripe"></div>
+<main id="main"></main><footer><button class="btn s" onclick="resetDemo()">Reset demo</button><p class="mut">Demo runs in the browser with simulated GPS. The real system uses GPS devices, a Flask/Django API and MySQL.</p></footer><div id="toast" role="status"></div>
+<script>
+const D=["M40 310C140 310 130 190 240 190S360 90 440 130S540 250 570 60","M30 60C120 40 180 120 260 100S380 30 470 70","M40 215C100 270 200 335 300 300S450 330 560 285"];
+D.forEach((d,i)=>document.getElementById('p'+i).setAttribute('d',d));
+const PE=[0,1,2].map(i=>document.getElementById('p'+i)),LEN=PE.map(p=>p.getTotalLength());
+const pt=(i,f)=>PE[i].getPointAtLength(Math.max(0,Math.min(1,f))*LEN[i]);
+const ST=[['Depot',0],['Maple Lane',.17],['Lakeview',.37],['Green Park',.58],['Temple Road',.79],['Sunrise Public School',1]].map(([n,f])=>({n,f,km:f*9}));
+const KIDS=[['Aarav',1],['Diya',2],['Riya Sharma',3],['Kabir',3],['Meera',4]];
+const USERS={parent:'parent123',driver:'driver123',admin:'admin123'};
+const $=id=>document.getElementById(id);
+let T=0,user=null,tab='project',S,buses=[];
+const hm=s=>{s=Math.floor(s);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')};
+function init(){S={status:'Scheduled',km:0,speed:0,dwell:0,reached:0,delayed:false,gps:true,last:pt(0,0),clock:27000,notes:[],board:{},absent:false,sos:false,near:false,trips:[['23 Nov','KA-01-AB-1234','Route 5 - North Zone','Ramesh K.','07:30','08:12','5 / 5'],['22 Nov','KA-01-AB-1234','Route 5 - North Zone','Ramesh K.','07:31','08:15','4 / 5']]};buses=[];}
+const sub=()=>S.dwell>0?'AtStop':S.reached==5?'Arrived at school':S.delayed?'Delayed':'EnRoute';
+const label=()=>S.status=='Started'?sub()+(sub()=='EnRoute'?' (On Time)':''):S.status;
+function dv(){const i=ST.findIndex(s=>s.km>S.km+1e-6),n=ST[i<0?5:i],avg=S.delayed?9:21,d=Math.max(0,n.km-S.km),c=ST[3].km-S.km;
+return{next:S.reached==5?'Sunrise Public School':n.n,dist:d.toFixed(1)+' km',avg:avg+' km/h',speed:Math.round(S.speed)+' km/h',status:label(),
+eta:S.status!='Started'||!S.gps?'–':(S.reached==5?'Arrived':Math.ceil(d/avg*60)+' min'),
+child:S.status!='Started'?'Trip not started':!S.gps?'–':c<=0.02?(S.reached>=3&&S.dwell>0&&S.reached==3?'Bus at stop now':'Bus has passed'):Math.ceil(c/avg*60)+' min ('+c.toFixed(1)+' km)',
+gpsw:S.gps?'':'GPS signal lost. Showing last known location.',clock:hm(S.clock)}}
+function show(m,k){const t=$('toast');t.textContent=m;t.className='on '+(k||'');clearTimeout(show.t);show.t=setTimeout(()=>t.className='',3600)}
+function notify(k,x){S.notes.unshift({t:hm(S.clock),k,x});show(x,k);refresh()}
+function tick(){T++;
+if(S.status=='Started'){S.clock+=6;
+ if(S.dwell>0){S.dwell--;S.speed=0}
+ else if(S.reached<5){const avg=S.delayed?9:21;S.speed=avg+Math.sin(T/5)*3;S.km=Math.min(9,S.km+S.speed/600);
+  const r=S.reached+1;
+  if(!S.near&&S.km<ST[3].km&&ST[3].km-S.km<=0.5){S.near=true;if(!S.absent)notify('near','Bus is within 500 m of Green Park. ETA about '+Math.ceil((ST[3].km-S.km)/avg*60)+' min.')}
+  if(S.km>=ST[r].km-1e-6){S.reached=r;if(r<5){S.dwell=25;if(r==3&&!S.absent)notify('arr','Bus has arrived at Green Park.');else refresh()}else{S.speed=0;notify('arr','Bus arrived at Sunrise Public School.')}}}
+ if(S.gps)S.last=pt(0,S.km/9)}
+dyn()}
+function dyn(){const v=dv();document.querySelectorAll('[data-k]').forEach(e=>{const t=v[e.dataset.k];if(e.textContent!==t)e.textContent=t});
+document.querySelectorAll('svg.map').forEach(m=>m.classList.toggle('lost',!S.gps));
+document.querySelectorAll('.bus').forEach(g=>{const i=+g.dataset.i,p=i==0?S.last:i==1?pt(1,(.3+T*.0015)%1):pt(2,1-(.2+T*.001)%1);g.setAttribute('transform','translate('+p.x+' '+p.y+')')})}
+const busG=i=>`<g class="bus" data-i="${i}"><circle r="19" fill="none" stroke="${i?'#6B7580':'var(--g)'}" stroke-width="2" stroke-dasharray="3 3"/><rect x="-14" y="-8" width="28" height="16" rx="4" fill="${i?'#D9A400':'#F5B800'}" stroke="#3A2A00" stroke-width="1.5"/><rect x="-10" y="-5" width="6" height="5" fill="#3A2A00"/><rect x="-2" y="-5" width="6" height="5" fill="#3A2A00"/><rect x="7" y="-5" width="4" height="5" fill="#3A2A00"/></g>`;
+function map(all){let s=`<svg class="map" viewBox="0 0 600 360" role="img" aria-label="Live map of the bus route"><rect width="600" height="360" fill="var(--land)"/><path d="M0 335C150 300 380 360 600 305V360H0Z" fill="var(--water)"/><ellipse cx="330" cy="250" rx="50" ry="32" fill="#8FC08A" opacity=".5"/><ellipse cx="90" cy="120" rx="45" ry="28" fill="#8FC08A" opacity=".5"/>`;
+if(all)[1,2].forEach(i=>s+=`<path class="road l" d="${D[i]}"/>`);
+s+=`<path class="road" d="${D[0]}"/><path class="dash" d="${D[0]}"/>`;
+ST.forEach((t,i)=>{const p=pt(0,t.f),me=i==3&&!all;s+=`<circle cx="${p.x}" cy="${p.y}" r="${me?11:7}" fill="${me?'var(--g)':'#fff'}" stroke="var(--as)" stroke-width="2.5"/><text x="${p.x}" y="${p.y-14}" text-anchor="${i==5?'end':i==0?'start':'middle'}">${t.n}${me?' (your stop)':''}</text>`});
+s+=busG(0);if(all)s+=busG(1)+busG(2);return s+'</svg>'}
+const card=(h,b)=>`<section class="card"><h2>${h}</h2>${b}</section>`;
+const tbl=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const kv=r=>`<dl class="kv">${r.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+const d=k=>`<span data-k="${k}"></span>`;
+const R={
+notes:()=>S.notes.length?S.notes.map(n=>`<div class="note ${n.k}"><small>${n.t}</small> ${n.x}</div>`).join(''):'<p class="mut">No notifications yet. Start the trip from the Driver view.</p>',
+hist:()=>{const b=S.board['Riya Sharma']||{};return tbl(['Date','Boarded','Dropped'],[['Today',b.b||'–',b.d||'–'],['23 Nov','07:46','08:10'],['22 Nov','07:48','08:13']])},
+abs:()=>S.absent?'<span class="pill bad">Absence reported for today</span> <button class="btn s" onclick="absent()">Undo</button>':'<button class="btn" onclick="absent()" '+(S.status!='Scheduled'?'disabled':'')+'>Report absence for today</button>',
+ctrl:()=>`<div class="row"><button class="btn g" onclick="go()" ${S.status!='Scheduled'?'disabled':''}>Start trip</button><button class="btn" onclick="endTrip()" ${S.status!='Started'?'disabled':''}>End trip</button><button class="btn r" onclick="sos()" ${S.status!='Started'?'disabled':''}>SOS</button></div><div class="row" style="margin-top:10px"><button class="btn s" onclick="S.delayed=!S.delayed;S.delayed&&notify('near','Bus is delayed. Expect a later arrival.');refresh()">${S.delayed?'Clear':'Simulate'} traffic delay</button><button class="btn s" onclick="S.gps=!S.gps;refresh()">${S.gps?'Simulate GPS loss':'Restore GPS'}</button></div><p class="mut">Trip status: <span class="pill on">${S.status}</span> GPS: <span class="pill ${S.gps?'ok':'bad'}">${S.gps?'Sharing live':'Signal lost'}</span></p>`,
+roster:()=>tbl(['Student','Stop','Status',''],KIDS.map(([n,s])=>{const b=S.board[n]||{},ab=S.absent&&n=='Riya Sharma';
+const st=ab?'<span class="pill bad">Absent</span>':b.d?'Dropped '+b.d:b.b?'Boarded '+b.b:'Waiting';
+const bo=`<button class="btn s y" onclick="mark('${n}','b')" ${S.status=='Started'&&S.reached>=s&&!b.b&&!ab?'':'disabled'}>Boarded</button> <button class="btn s" onclick="mark('${n}','d')" ${b.b&&!b.d&&S.reached==5?'':'disabled'}>Dropped</button>`;
+return[n,ST[s].n,st,bo]})),
+fleet:()=>tbl(['Bus','Driver','Route','Status','Speed'],[['KA-01-AB-1234','Ramesh K.','Route 5 - North Zone',`<span class="pill on">${label()}</span>`,d('speed')],['KA-01-CD-5678','Anita S.','Route 2 - East Zone','<span class="pill ok">Running</span>','24 km/h'],['KA-01-EF-9012','Mohan P.','Route 7 - South Zone','<span class="pill ok">Running</span>','19 km/h'],...buses.map(b=>[b[0],b[1],'Unassigned','<span class="pill">Idle</span>','0 km/h'])]),
+trips:()=>tbl(['Date','Bus','Route','Driver','Start','End','Boarded'],S.trips),
+sos:()=>S.sos?'<div class="note sos"><b>SOS alert:</b> KA-01-AB-1234 reported an emergency. Parents have been notified.</div>':'',
+state:()=>['Scheduled','Started','Completed','Cancelled'].map(x=>`<span class="pill ${S.status==x?'on':''}">${x}</span>`).join(' → ')+` <span class="mut">Started: EnRoute, AtStop, Delayed</span>`};
+function refresh(){document.querySelectorAll('[data-r]').forEach(e=>e.innerHTML=R[e.dataset.r]());dyn()}
+const rr=k=>`<div data-r="${k}"></div>`;
+const rd=[['Bus','KA-01-AB-1234'],['Route','Route 5 - North Zone'],['Next stop',d('next')],['Distance remaining',d('dist')],['Average speed',d('avg')],['ETA',d('eta')],['Status',d('status')]];
+const V={
+parent:()=>`<div class="grid"><div>${card('Live bus location',map(0)+'<p class="warn" data-k="gpsw"></p>')}${card('Bus status',kv(rd))}</div><div>${card('Riya Sharma, Green Park stop',kv([['ETA at your stop',d('child')],['Time',d('clock')]])+'<div style="margin-top:12px">'+rr('abs')+'</div>')}${card('Notifications',rr('notes'))}${card('Boarding history',rr('hist'))}</div></div>`,
+driver:()=>`<div class="grid"><div>${card('Assigned trip',kv([['Driver','Ramesh K.'],['Bus','KA-01-AB-1234'],['Route','Route 5 - North Zone'],['Next stop',d('next')],['Speed',d('speed')]])+'<div style="margin-top:14px">'+rr('ctrl')+'</div>')}${card('Student list',rr('roster'))}</div><div>${card('Live position',map(0)+'<p class="warn" data-k="gpsw"></p>')}${card('Stops',`<ol>${ST.slice(1).map(s=>`<li>${s.n}</li>`).join('')}</ol>`)}</div></div>`,
+admin:()=>`${rr('sos')}<div class="grid"><div>${card('All buses, live',map(1))}${card('Fleet',rr('fleet'))}${card('Trip report',rr('trips'))}</div><div>${card('Broadcast notification','<form class="row" onsubmit="bc(event)"><input id="bm" placeholder="Message to all parents" required style="flex:1"><button class="btn y">Send</button></form>')}${card('Add bus and driver','<form class="row" onsubmit="addBus(event)"><input id="bn" placeholder="Bus number" required><input id="bd" placeholder="Driver name" required><button class="btn">Add</button></form>')}${card('Trip control',`<p>Trip state: ${rr('state')}</p><button class="btn r" onclick="cancelTrip()">Cancel trip</button>`)}${card('Notifications sent',rr('notes'))}</div></div>`,
+login:()=>`<div class="card" style="max-width:420px;margin:30px auto"><h2>Sign in</h2><form onsubmit="login(event)"><div class="row"><input id="u" placeholder="Username" required autocomplete="off"><input id="pw" type="password" placeholder="Password" required></div><p class="warn" id="err"></p><button class="btn y">Sign in</button></form><h3>Demo accounts</h3><div class="row">${Object.keys(USERS).map(u=>`<button class="btn s" onclick="fill('${u}')">${u} / ${USERS[u]}</button>`).join('')}</div></div>`,
+project:()=>{const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+return `<div class="hero"><div><h1>Safer school journeys. Parents who always know where the bus is.</h1><p>A GPS-enabled web and mobile system that tracks school buses in real time, sends arrival and delay alerts, records boarding and drop-off, and automates transport reports.</p><div class="row"><button class="btn y" onclick="go2('parent')">Open parent view</button><button class="btn" onclick="go2('driver')">Open driver view</button><button class="btn" onclick="go2('admin')">Open admin view</button></div></div><div class="card" style="margin:0">${map(1)}<p class="mut" style="margin:8px 0 0">Live fleet map (simulated)</p></div></div>
+<div class="three">${card('Problem','<p>Parents cannot see where the bus is. Delays, breakdowns and missed pickups are shared by phone, or not at all. Routes, drivers and boarding are kept in paper registers.</p>')}${card('Solution','<p>Live GPS tracking, ETA, instant alerts, digital attendance and trip reports with secure role-based login for parents, drivers and administrators.</p>')}${card('Stakeholders',L(['Students','Parents / Guardians','Bus drivers','Transport manager','School principal / administration','System administrator']))}</div>
+<div class="two">${card('Objectives',`<ol>${['Track buses in real time using GPS','Improve safety and security of students','Notify parents about arrival, delay and emergencies','Record student boarding and drop-off','Optimize routes, reduce manual work','Generate trip and transport reports','Provide secure role-based access'].map(x=>`<li>${x}</li>`).join('')}</ol>`)}${card('Scope','<h3>Included</h3>'+L(['User, student, bus, driver and route management','Live GPS tracking and ETA','Boarding / drop-off recording','Notifications and alerts','Trip reports, login and authentication'])+'<h3>Future versions</h3>'+L(['RFID / face-based identification','Fuel monitoring','AI route optimization','Fee and payroll management','Driver behaviour analytics']))}</div>
+<div class="two">${card('Live trip state (state diagram)',rr('state')+'<p class="mut">Change the state from the Driver and Admin views and it updates here.</p>')}${card('Layered architecture',`<div style="display:grid;gap:8px"><div class="layer"><b>Clients</b> Parent web app, driver app (PWA), admin dashboard (HTML, CSS, JS, Bootstrap)</div><div class="layer"><b>Application</b> Django / Flask REST API: auth, tracking, ETA, notifications</div><div class="layer"><b>Data</b> MySQL: users, students, buses, routes, stops, trips, attendance, location log</div><div class="layer"><b>Services</b> GPS device, Google Maps / OpenStreetMap, Firebase FCM / SMS gateway</div></div>`)}</div>
+<div class="two">${card('Development modules',L(['Login and authentication','User management','Student and stop management','Bus and driver management','Route management','Live GPS tracking','ETA calculation','Boarding and drop-off','Notification and alerts','Report generation']))}${card('Technology',tbl(['Component','Technology'],[['Frontend','HTML, CSS, JavaScript, Bootstrap'],['Mobile','PWA / Android driver app'],['Backend','Python Django / Flask'],['Database','MySQL'],['Maps','Google Maps / OpenStreetMap'],['Notifications','Firebase FCM / SMS'],['Testing','Selenium / Postman'],['Version control','Git / GitHub']]))}</div>
+${card('Schedule: 9 weeks',[['Communication and requirements',1],['Planning',1],['Modeling and design',1],['Construction',4],['Testing',1],['Deployment',1]].map(([a,w])=>`<div class="row" style="margin-bottom:6px"><span style="width:220px">${a}</span><div class="bar" style="width:${w*10}%"></div><span class="mut">${w} wk</span></div>`).join(''))}
+${card('Test cases and where to try them',tbl(['ID','Test case','Expected result','Try it'],[['TC01','Valid username / password','Login successful','Sign in with a demo account'],['TC02','Invalid password','Error message','Sign in with a wrong password'],['TC03','Add bus, driver and route','Records added','Admin: Add bus and driver'],['TC05','Driver starts trip','Trip status = Running','Driver: Start trip'],['TC06 / TC07','GPS sent, parent opens tracking','Bus shown at correct position','Parent: live map'],['TC08','Bus within 500 m of stop','Arrival notification sent','Parent: notifications'],['TC09','Mark boarded / dropped','Boarding record saved','Driver: student list'],['TC10','Calculate ETA','Correct ETA displayed','Parent: ETA at your stop'],['TC11','Driver presses SOS','Alert to manager and parents','Driver: SOS, then Admin'],['TC12','Generate trip report','Report displayed','Admin: end a trip, view report'],['TC13','Unauthorized user opens page','Access denied','Parent opens the Admin tab']]))}
+${card('Risks and mitigation',tbl(['Risk','Impact','Mitigation'],[['GPS signal loss','High','Store last known location, smoothing, retry'],['Unauthorized access','High','Authentication and role-based access'],['Data loss','High','Regular database backup'],['Server failure','High','Backup server / cloud deployment'],['Driver phone battery / network failure','Medium','Dedicated GPS device, offline buffering'],['Delayed or missed notifications','Medium','Retry mechanism, SMS fallback'],['Requirement changes','Medium','Flexible system design']]))}`}};
+function render(){const tabs=[['project','Overview'],['parent','Parent'],['driver','Driver'],['admin','Admin']];
+$('nav').innerHTML=tabs.map(([k,n])=>`<button class="${tab==k?'on':''}" onclick="go2('${k}')">${n}</button>`).join('')+(user?'<button onclick="logout()">Sign out</button>':'');
+$('who').textContent=user?'Signed in as '+user:'';
+let h;if(tab=='project')h=V.project();else if(!user)h=V.login();else if(user!=tab)h=`<div class="card" style="max-width:480px;margin:30px auto"><h2>Access denied</h2><p>${user[0].toUpperCase()+user.slice(1)} accounts cannot open the ${tab} dashboard. Sign out and use a ${tab} account.</p></div>`;else h=V[tab]();
+$('main').innerHTML=h;refresh()}
+function go2(t){tab=t;render()}
+function fill(u){$('u').value=u;$('pw').value=USERS[u]}
+function login(e){e.preventDefault();const u=$('u').value.trim().toLowerCase();if(USERS[u]&&USERS[u]===$('pw').value){user=u;tab=u;render()}else $('err').textContent='Incorrect username or password. Try again.'}
+function logout(){user=null;tab='project';render()}
+function resetDemo(){init();render();show('Demo reset')}
+function go(){S.status='Started';notify('ok','Trip started: Route 5 - North Zone. Live tracking is on.')}
+function endTrip(){S.status='Completed';S.speed=0;const n=Object.values(S.board).filter(b=>b.b).length;S.trips.unshift(['24 Nov','KA-01-AB-1234','Route 5 - North Zone','Ramesh K.','07:30',hm(S.clock),n+' / 5']);notify('ok','Trip completed. Trip log saved.')}
+function sos(){S.sos=true;notify('sos','Emergency: the driver of KA-01-AB-1234 pressed SOS. Manager and parents alerted.')}
+function cancelTrip(){if(S.status=='Completed'||S.status=='Cancelled')return show('No active trip to cancel');S.status='Cancelled';S.speed=0;notify('sos','Trip cancelled by the transport manager.')}
+function mark(n,t){S.board[n]=S.board[n]||{};S.board[n][t]=hm(S.clock);if(n=='Riya Sharma')notify('ok','Riya Sharma '+(t=='b'?'boarded the bus at Green Park.':'was dropped at school.'));else{show(n+(t=='b'?' boarded.':' dropped.'));refresh()}}
+function absent(){S.absent=!S.absent;show(S.absent?'Absence reported. Driver and admin can see it.':'Absence cleared');refresh()}
+function bc(e){e.preventDefault();notify('near','Announcement: '+$('bm').value);$('bm').value=''}
+function addBus(e){e.preventDefault();buses.push([$('bn').value,$('bd').value]);show('Bus and driver added');e.target.reset();refresh()}
+init();render();setInterval(tick,100);
+</script></body></html>
